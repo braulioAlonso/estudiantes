@@ -27,7 +27,7 @@ En sistemas donde el puerto 80 requiere permisos especiales, se puede utilizar e
 
 # Endpoints
 
-# Añadir estudiante
+## Añadir estudiante
 POST /students/
 Body:
 {
@@ -43,7 +43,7 @@ Response:
     "age": 20
 }
 
-# Consultar estudiante por id
+## Consultar estudiante por id
 GET /students/1
 Response: 
 {
