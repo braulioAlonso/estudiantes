@@ -20,7 +20,7 @@ def get_student(student_id: int):
     for student in students:
         if student["id"] == student_id:
             return student
-    raise HTTPException(status_code=404, detail="Student not found")
+    raise HTTPException(status_code=404, detail="No se encuentra estudiante")
 
 @app.post("/students/", response_model=Student)
 def create_student(student: Student):
@@ -32,5 +32,5 @@ def delete_student(student_id: int):
     for i, student in enumerate(students):
         if student["id"] == student_id:
             del students[i]
-            return {"message": "Student deleted successfully"}
-    raise HTTPException(status_code=404, detail="Student not found")
+            return {"message": "Estudiante eliminado exitosamente"}
+    raise HTTPException(status_code=404, detail="No se encuentra estudiante especificado")
