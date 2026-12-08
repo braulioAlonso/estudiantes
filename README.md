@@ -37,9 +37,9 @@ La URL del Deploy Hook se almacena de forma segura mediante GitHub Actions Secre
 
 # Aplicación desplegada
 
-API: https://estudiantes-z3cl.onrender.com
-Swagger: INSERTAR_URL_DE_RENDER/docs
-
+	API: https://estudiantes-z3cl.onrender.com
+	
+	Swagger: https://estudiantes-z3cl.onrender.com/docs
 
 # Endpoints
 
@@ -58,6 +58,23 @@ Response:
     "name": "Braulio",
     "age": 20
 }
+
+## Consultar todos los estudiantes 
+GET /students/
+
+Response:
+[
+    {
+        "id": 1,
+        "name": "Braulio",
+        "age": 20
+    },
+    {
+        "id": 2,
+        "name": "Alonso",
+        "age": 22
+    }
+]
 
 ## Consultar estudiante por id
 GET /students/1
