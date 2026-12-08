@@ -26,3 +26,11 @@ def get_student(student_id: int):
 def create_student(student: Student):
     students.append(student.model_dump())
     return student
+
+@app.delete("/students/{student_id}")
+def delete_student(student_id: int):
+    for i, student in enumerate(students):
+        if student["id"] == student_id:
+            del students[i]
+            return {"message": "Student deleted successfully"}
+    raise HTTPException(status_code=404, detail="Student not found")
