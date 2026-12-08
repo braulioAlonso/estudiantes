@@ -14,7 +14,7 @@ Desde el directorio del proyecto, instalar las dependencias especificadas en el 
 
     pip install -r requirements.txt
 
-# Despliegue 
+# Despliegue manual
 Ejecutar el servicio en modo producción
 
 Utilizar Uvicorn para iniciar la aplicación FastAPI en el puerto 80:
@@ -24,6 +24,22 @@ Utilizar Uvicorn para iniciar la aplicación FastAPI en el puerto 80:
 En sistemas donde el puerto 80 requiere permisos especiales, se puede utilizar el puerto 8000 para las pruebas locales:
 
     uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Despliegue continuo (pipeline)
+
+El proyecto implementa un pipeline de despliegue continuo utilizando GitHub Actions, Docker y Render.
+
+Cada vez que se realiza un push a la rama main, GitHub Actions ejecuta automáticamente el workflow configurado en .github/workflows/deploy.yml.
+
+El workflow realiza una petición HTTP al Deploy Hook de Render, que obtiene el código actualizado, construye la imagen Docker y despliega una nueva versión de la aplicación.
+
+La URL del Deploy Hook se almacena de forma segura mediante GitHub Actions Secrets.
+
+# Aplicación desplegada
+
+API: https://estudiantes-z3cl.onrender.com
+Swagger: INSERTAR_URL_DE_RENDER/docs
+
 
 # Endpoints
 
@@ -50,4 +66,11 @@ Response:
     "id": 1,
     "name": "Braulio",
     "age": 20
+}
+
+## Eliminar estudiante por id
+DEL /students/1
+Response: 
+{
+    "message": "Estudiante eliminado exitosamente"
 }
