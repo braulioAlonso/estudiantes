@@ -29,7 +29,7 @@ En sistemas donde el puerto 80 requiere permisos especiales, se puede utilizar e
 
 El proyecto implementa un pipeline de despliegue continuo utilizando GitHub Actions, Docker y Render.
 
-Cada vez que se realiza un push a la rama main, GitHub Actions ejecuta automáticamente el workflow configurado en .github/workflows/deploy.yml.
+Cada vez que se realiza un push a la rama main, GitHub Actions ejecuta automáticamente el workflow configurado en .github/workflows/deploy.yaml.
 
 El workflow realiza una petición HTTP al Deploy Hook de Render, que obtiene el código actualizado, construye la imagen Docker y despliega una nueva versión de la aplicación.
 
